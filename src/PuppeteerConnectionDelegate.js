@@ -1,6 +1,7 @@
 'use strict';
 
-const puppeteer = require('puppeteer'),
+const puppeteer = require('puppeteer-extra'),
+    StealthPlugin = require('puppeteer-extra-plugin-stealth'),
     {ConnectionDelegate} = require('@nesk/rialto'),
     Logger = require('@nesk/rialto/src/node-process/Logger'),
     ConsoleInterceptor = require('@nesk/rialto/src/node-process/NodeInterceptors/ConsoleInterceptor'),
@@ -28,6 +29,7 @@ class PuppeteerConnectionDelegate extends ConnectionDelegate
      * @inheritdoc
      */
     async handleInstruction(instruction, responseHandler, errorHandler) {
+        puppeteer.use(StealthPlugin());
         instruction.setDefaultResource(puppeteer);
 
         let value = null;
